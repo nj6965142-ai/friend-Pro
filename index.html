@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101426">
+<title>FRIEND PRO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101426;color:white;font-family:Arial,sans-serif}
+header{background:#202b49;padding:20px;text-align:center}
+header h1{margin:0;color:#48e5c2}
+header p{margin:6px 0 0;color:#ccd4e8}
+main{padding:16px;max-width:600px;margin:auto}
+.card{background:#202b49;padding:18px;border-radius:15px;margin:14px 0}
+input{width:100%;padding:13px;margin:7px 0;border:0;border-radius:9px}
+button{background:#16c9a5;color:#101426;border:0;padding:13px;border-radius:9px;font-weight:bold;cursor:pointer}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.menu button{min-height:65px}
+.hidden{display:none}
+h2{color:#48e5c2}
+.small{color:#b7c2dc;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>FRIEND PRO</h1>
+<p>Connect • Chat • Call • Earn</p>
+</header>
+<main>
+<section id="login" class="card">
+<h2>Welcome to FRIEND PRO</h2>
+<p>अपना मोबाइल नंबर दर्ज करें</p>
+<input id="phone" type="tel" placeholder="+91 Mobile Number">
+<button onclick="login()">Continue</button>
+<p class="small">यह अभी स्थानीय डेमो लॉगिन है। OTP सत्यापन अभी जोड़ा जाना बाकी है।</p>
+</section>
+
+<section id="home" class="hidden">
+<div class="card">
+<h2>नमस्ते, FRIEND!</h2>
+<p>आपका कॉइन बैलेंस</p>
+<h1><span id="coins">0</span> 🪙</h1>
+</div>
+
+<div class="menu">
+<button onclick="show('profile')">👤 Profile</button>
+<button onclick="show('chat')">💬 Chat</button>
+<button onclick="show('calls')">📞 Calls</button>
+<button onclick="show('wallet')">🪙 Wallet</button>
+<button onclick="show('spin')">🎡 Lucky Spin</button>
+<button onclick="show('deposit')">💳 Deposit</button>
+<button onclick="show('withdraw')">💰 Withdraw</button>
+<button onclick="shareApp()">📲 Share App</button>
+</div>
+</section>
+
+<section id="profile" class="card hidden">
+<h2>My Profile</h2>
+<p id="userphone"></p>
+<button onclick="show('home')">Back</button>
+</section>
+
+<section id="chat" class="card hidden">
+<h2>Chat</h2>
+<p>चैट सेवा सर्वर से जुड़ने के बाद चालू होगी।</p>
+<button onclick="show('home')">Back</button>
+</section>
+
+<section id="calls" class="card hidden">
+<h2>Voice & Video Calls</h2>
+<p>कॉल सेवा अभी सर्वर से जुड़नी बाकी है।</p>
+<button onclick="show('home')">Back</button>
+</section>
+
+<section id="wallet" class="card hidden">
+<h2>My Wallet</h2>
+<h1 id="walletcoins">0 🪙</h1>
+<p>अभी डेमो बैलेंस है, असली पैसे नहीं।</p>
+<button onclick="show('home')">Back</button>
+</section>
+
+<section id="spin" class="card hidden">
+<h2>Daily Lucky Spin 🎡</h2>
+<p>एक दिन में एक बार स्पिन करें।</p>
+<button onclick="spin()">SPIN NOW</button>
+<h2 id="prize"></h2>
+<button onclick="show('home')">Back</button>
+</section>
+
+<section id="deposit" class="card hidden">
+<h2>Deposit</h2>
+<p>डिपॉजिट भुगतान सुविधा अभी जोड़ी जानी है।</p>
+<button onclick="show('home')">Back</button>
+</section>
+
+<section id="withdraw" class="card hidden">
+<h2>Withdraw</h2>
+<p>निकासी सुविधा सत्यापन और सुरक्षित सर्वर के बाद उपलब्ध होगी।</p>
+<button onclick="show('home')">Back</button>
+</section>
+</main>
+
+<script>
+let balance=0;
+let lastSpin=localStorage.getItem('friendpro_spin');
+function login(){
+let p=document.getElementById('phone').value.trim();
+if(p.length<10){alert('सही मोबाइल नंबर डालें');return}
+localStorage.setItem('friendpro_phone',p);
+document.getElementById('login').classList.add('hidden');
+document.getElementById('home').classList.remove('hidden');
+document.getElementById('userphone').innerText=p;
+}
+function show(id){
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+function spin(){
+let today=new Date().toDateString();
+if(lastSpin===today){alert('आज का स्पिन हो चुका है');return}
+let prizes=[10,20,50,100,200];
+let won=prizes[Math.floor(Math.random()*prizes.length)];
+balance+=won;
+lastSpin=today;
+localStorage.setItem('friendpro_spin',today);
+document.getElementById('coins').innerText=balance;
+document.getElementById('walletcoins').innerText=balance+' 🪙';
+document.getElementById('prize').innerText='आपको '+won+' कॉइन मिले!';
+}
+function shareApp(){
+if(navigator.share){
+navigator.share({title:'FRIEND PRO',text:'Join FRIEND PRO!'});
+}else{
+alert('ऐप का लाइव लिंक बनने के बाद शेयर कर पाएँगे।');
+}
+}
+</script>
+</body>
+</html>
